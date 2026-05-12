@@ -211,6 +211,13 @@ export const OrganizationCompressionScopeSchema = z.enum([
   "team",
 ]);
 
+export const DefaultUserLimitSchema = z
+  .object({
+    limitValue: z.number().int().positive(),
+    model: z.array(z.string()).nullable(),
+  })
+  .nullable();
+
 export const GlobalToolPolicySchema = z.enum(["permissive", "restrictive"]);
 export const OAuthAccessTokenLifetimeSecondsSchema = z
   .number()
@@ -222,6 +229,7 @@ const extendedFields = {
   theme: OrganizationThemeSchema,
   customFont: OrganizationCustomFontSchema,
   limitCleanupInterval: OrganizationLimitCleanupIntervalSchema,
+  defaultUserLimit: DefaultUserLimitSchema,
   compressionScope: OrganizationCompressionScopeSchema,
   globalToolPolicy: GlobalToolPolicySchema,
   embeddingModel: z.string().nullable(),
@@ -280,6 +288,7 @@ export const UpdateLlmSettingsSchema = z.object({
   convertToolResultsToToon: z.boolean().optional(),
   compressionScope: OrganizationCompressionScopeSchema.optional(),
   limitCleanupInterval: OrganizationLimitCleanupIntervalSchema.optional(),
+  defaultUserLimit: DefaultUserLimitSchema.optional(),
 });
 
 export const UpdateAgentSettingsSchema = z.object({
@@ -350,6 +359,7 @@ export const CompleteOnboardingSchema = z.object({
 export type OrganizationLimitCleanupInterval = z.infer<
   typeof OrganizationLimitCleanupIntervalSchema
 >;
+export type DefaultUserLimit = z.infer<typeof DefaultUserLimitSchema>;
 export type OrganizationCompressionScope = z.infer<
   typeof OrganizationCompressionScopeSchema
 >;

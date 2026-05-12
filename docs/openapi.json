@@ -119846,6 +119846,19 @@
                           "type": "string"
                         }
                       },
+                      "isDefaultUserLimit": {
+                        "type": "boolean"
+                      },
+                      "cleanupInterval": {
+                        "type": "string",
+                        "enum": [
+                          "1h",
+                          "12h",
+                          "24h",
+                          "1w",
+                          "1m"
+                        ]
+                      },
                       "lastCleanup": {
                         "nullable": true,
                         "type": "string",
@@ -119895,6 +119908,8 @@
                       "limitValue",
                       "mcpServerName",
                       "toolName",
+                      "isDefaultUserLimit",
+                      "cleanupInterval",
                       "lastCleanup",
                       "createdAt",
                       "updatedAt"
@@ -120197,6 +120212,19 @@
                       "type": "string"
                     }
                   },
+                  "isDefaultUserLimit": {
+                    "type": "boolean"
+                  },
+                  "cleanupInterval": {
+                    "type": "string",
+                    "enum": [
+                      "1h",
+                      "12h",
+                      "24h",
+                      "1w",
+                      "1m"
+                    ]
+                  },
                   "lastCleanup": {
                     "nullable": true
                   }
@@ -120267,6 +120295,19 @@
                         "type": "string"
                       }
                     },
+                    "isDefaultUserLimit": {
+                      "type": "boolean"
+                    },
+                    "cleanupInterval": {
+                      "type": "string",
+                      "enum": [
+                        "1h",
+                        "12h",
+                        "24h",
+                        "1w",
+                        "1m"
+                      ]
+                    },
                     "lastCleanup": {
                       "nullable": true,
                       "type": "string",
@@ -120289,6 +120330,8 @@
                     "limitValue",
                     "mcpServerName",
                     "toolName",
+                    "isDefaultUserLimit",
+                    "cleanupInterval",
                     "lastCleanup",
                     "createdAt",
                     "updatedAt"
@@ -120610,6 +120653,19 @@
                         "type": "string"
                       }
                     },
+                    "isDefaultUserLimit": {
+                      "type": "boolean"
+                    },
+                    "cleanupInterval": {
+                      "type": "string",
+                      "enum": [
+                        "1h",
+                        "12h",
+                        "24h",
+                        "1w",
+                        "1m"
+                      ]
+                    },
                     "lastCleanup": {
                       "nullable": true,
                       "type": "string",
@@ -120632,6 +120688,8 @@
                     "limitValue",
                     "mcpServerName",
                     "toolName",
+                    "isDefaultUserLimit",
+                    "cleanupInterval",
                     "lastCleanup",
                     "createdAt",
                     "updatedAt"
@@ -120933,6 +120991,19 @@
                       "type": "string"
                     }
                   },
+                  "isDefaultUserLimit": {
+                    "type": "boolean"
+                  },
+                  "cleanupInterval": {
+                    "type": "string",
+                    "enum": [
+                      "1h",
+                      "12h",
+                      "24h",
+                      "1w",
+                      "1m"
+                    ]
+                  },
                   "lastCleanup": {
                     "nullable": true
                   }
@@ -121009,6 +121080,19 @@
                         "type": "string"
                       }
                     },
+                    "isDefaultUserLimit": {
+                      "type": "boolean"
+                    },
+                    "cleanupInterval": {
+                      "type": "string",
+                      "enum": [
+                        "1h",
+                        "12h",
+                        "24h",
+                        "1w",
+                        "1m"
+                      ]
+                    },
                     "lastCleanup": {
                       "nullable": true,
                       "type": "string",
@@ -121031,6 +121115,8 @@
                     "limitValue",
                     "mcpServerName",
                     "toolName",
+                    "isDefaultUserLimit",
+                    "cleanupInterval",
                     "lastCleanup",
                     "createdAt",
                     "updatedAt"
@@ -149168,6 +149254,29 @@
                         "1m"
                       ]
                     },
+                    "defaultUserLimit": {
+                      "nullable": true,
+                      "type": "object",
+                      "properties": {
+                        "limitValue": {
+                          "type": "integer",
+                          "exclusiveMinimum": true,
+                          "maximum": 9007199254740991
+                        },
+                        "model": {
+                          "nullable": true,
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "required": [
+                        "limitValue",
+                        "model"
+                      ],
+                      "additionalProperties": false
+                    },
                     "onboardingComplete": {
                       "type": "boolean"
                     },
@@ -149477,6 +149586,7 @@
                     "createdAt",
                     "metadata",
                     "limitCleanupInterval",
+                    "defaultUserLimit",
                     "onboardingComplete",
                     "theme",
                     "customFont",
@@ -149966,6 +150076,29 @@
                         "1m"
                       ]
                     },
+                    "defaultUserLimit": {
+                      "nullable": true,
+                      "type": "object",
+                      "properties": {
+                        "limitValue": {
+                          "type": "integer",
+                          "exclusiveMinimum": true,
+                          "maximum": 9007199254740991
+                        },
+                        "model": {
+                          "nullable": true,
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "required": [
+                        "limitValue",
+                        "model"
+                      ],
+                      "additionalProperties": false
+                    },
                     "onboardingComplete": {
                       "type": "boolean"
                     },
@@ -150275,6 +150408,7 @@
                     "createdAt",
                     "metadata",
                     "limitCleanupInterval",
+                    "defaultUserLimit",
                     "onboardingComplete",
                     "theme",
                     "customFont",
@@ -151035,6 +151169,29 @@
                         "1m"
                       ]
                     },
+                    "defaultUserLimit": {
+                      "nullable": true,
+                      "type": "object",
+                      "properties": {
+                        "limitValue": {
+                          "type": "integer",
+                          "exclusiveMinimum": true,
+                          "maximum": 9007199254740991
+                        },
+                        "model": {
+                          "nullable": true,
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "required": [
+                        "limitValue",
+                        "model"
+                      ],
+                      "additionalProperties": false
+                    },
                     "onboardingComplete": {
                       "type": "boolean"
                     },
@@ -151344,6 +151501,7 @@
                     "createdAt",
                     "metadata",
                     "limitCleanupInterval",
+                    "defaultUserLimit",
                     "onboardingComplete",
                     "theme",
                     "customFont",
@@ -151656,6 +151814,28 @@
                       "1w",
                       "1m"
                     ]
+                  },
+                  "defaultUserLimit": {
+                    "nullable": true,
+                    "type": "object",
+                    "properties": {
+                      "limitValue": {
+                        "type": "integer",
+                        "exclusiveMinimum": true,
+                        "maximum": 9007199254740991
+                      },
+                      "model": {
+                        "nullable": true,
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "required": [
+                      "limitValue",
+                      "model"
+                    ]
                   }
                 }
               }
@@ -151705,6 +151885,29 @@
                         "1w",
                         "1m"
                       ]
+                    },
+                    "defaultUserLimit": {
+                      "nullable": true,
+                      "type": "object",
+                      "properties": {
+                        "limitValue": {
+                          "type": "integer",
+                          "exclusiveMinimum": true,
+                          "maximum": 9007199254740991
+                        },
+                        "model": {
+                          "nullable": true,
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "required": [
+                        "limitValue",
+                        "model"
+                      ],
+                      "additionalProperties": false
                     },
                     "onboardingComplete": {
                       "type": "boolean"
@@ -152015,6 +152218,7 @@
                     "createdAt",
                     "metadata",
                     "limitCleanupInterval",
+                    "defaultUserLimit",
                     "onboardingComplete",
                     "theme",
                     "customFont",
@@ -152395,6 +152599,29 @@
                         "1m"
                       ]
                     },
+                    "defaultUserLimit": {
+                      "nullable": true,
+                      "type": "object",
+                      "properties": {
+                        "limitValue": {
+                          "type": "integer",
+                          "exclusiveMinimum": true,
+                          "maximum": 9007199254740991
+                        },
+                        "model": {
+                          "nullable": true,
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "required": [
+                        "limitValue",
+                        "model"
+                      ],
+                      "additionalProperties": false
+                    },
                     "onboardingComplete": {
                       "type": "boolean"
                     },
@@ -152704,6 +152931,7 @@
                     "createdAt",
                     "metadata",
                     "limitCleanupInterval",
+                    "defaultUserLimit",
                     "onboardingComplete",
                     "theme",
                     "customFont",
@@ -153128,6 +153356,29 @@
                         "1m"
                       ]
                     },
+                    "defaultUserLimit": {
+                      "nullable": true,
+                      "type": "object",
+                      "properties": {
+                        "limitValue": {
+                          "type": "integer",
+                          "exclusiveMinimum": true,
+                          "maximum": 9007199254740991
+                        },
+                        "model": {
+                          "nullable": true,
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "required": [
+                        "limitValue",
+                        "model"
+                      ],
+                      "additionalProperties": false
+                    },
                     "onboardingComplete": {
                       "type": "boolean"
                     },
@@ -153437,6 +153688,7 @@
                     "createdAt",
                     "metadata",
                     "limitCleanupInterval",
+                    "defaultUserLimit",
                     "onboardingComplete",
                     "theme",
                     "customFont",
@@ -153786,6 +154038,29 @@
                         "1m"
                       ]
                     },
+                    "defaultUserLimit": {
+                      "nullable": true,
+                      "type": "object",
+                      "properties": {
+                        "limitValue": {
+                          "type": "integer",
+                          "exclusiveMinimum": true,
+                          "maximum": 9007199254740991
+                        },
+                        "model": {
+                          "nullable": true,
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "required": [
+                        "limitValue",
+                        "model"
+                      ],
+                      "additionalProperties": false
+                    },
                     "onboardingComplete": {
                       "type": "boolean"
                     },
@@ -154095,6 +154370,7 @@
                     "createdAt",
                     "metadata",
                     "limitCleanupInterval",
+                    "defaultUserLimit",
                     "onboardingComplete",
                     "theme",
                     "customFont",
@@ -154457,6 +154733,29 @@
                         "1m"
                       ]
                     },
+                    "defaultUserLimit": {
+                      "nullable": true,
+                      "type": "object",
+                      "properties": {
+                        "limitValue": {
+                          "type": "integer",
+                          "exclusiveMinimum": true,
+                          "maximum": 9007199254740991
+                        },
+                        "model": {
+                          "nullable": true,
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "required": [
+                        "limitValue",
+                        "model"
+                      ],
+                      "additionalProperties": false
+                    },
                     "onboardingComplete": {
                       "type": "boolean"
                     },
@@ -154766,6 +155065,7 @@
                     "createdAt",
                     "metadata",
                     "limitCleanupInterval",
+                    "defaultUserLimit",
                     "onboardingComplete",
                     "theme",
                     "customFont",
@@ -155095,6 +155395,29 @@
                         "1m"
                       ]
                     },
+                    "defaultUserLimit": {
+                      "nullable": true,
+                      "type": "object",
+                      "properties": {
+                        "limitValue": {
+                          "type": "integer",
+                          "exclusiveMinimum": true,
+                          "maximum": 9007199254740991
+                        },
+                        "model": {
+                          "nullable": true,
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "required": [
+                        "limitValue",
+                        "model"
+                      ],
+                      "additionalProperties": false
+                    },
                     "onboardingComplete": {
                       "type": "boolean"
                     },
@@ -155404,6 +155727,7 @@
                     "createdAt",
                     "metadata",
                     "limitCleanupInterval",
+                    "defaultUserLimit",
                     "onboardingComplete",
                     "theme",
                     "customFont",
@@ -156046,6 +156370,29 @@
                         "1m"
                       ]
                     },
+                    "defaultUserLimit": {
+                      "nullable": true,
+                      "type": "object",
+                      "properties": {
+                        "limitValue": {
+                          "type": "integer",
+                          "exclusiveMinimum": true,
+                          "maximum": 9007199254740991
+                        },
+                        "model": {
+                          "nullable": true,
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "required": [
+                        "limitValue",
+                        "model"
+                      ],
+                      "additionalProperties": false
+                    },
                     "onboardingComplete": {
                       "type": "boolean"
                     },
@@ -156355,6 +156702,7 @@
                     "createdAt",
                     "metadata",
                     "limitCleanupInterval",
+                    "defaultUserLimit",
                     "onboardingComplete",
                     "theme",
                     "customFont",

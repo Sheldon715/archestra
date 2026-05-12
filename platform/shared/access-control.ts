@@ -289,7 +289,8 @@ export const permissionDescriptions: Record<string, string> = {
   "optimizationRule:create": "Create new optimization rules",
   "optimizationRule:update": "Modify optimization rules",
   "optimizationRule:delete": "Remove optimization rules",
-  "llmSettings:read": "View LLM settings (compression, cleanup interval)",
+  "llmSettings:read":
+    "View LLM settings (compression, default cleanup interval, default user limit)",
   "llmSettings:update": "Modify LLM settings",
   "agentSettings:read":
     "View agent settings (default model, default agent, security engine, file uploads)",

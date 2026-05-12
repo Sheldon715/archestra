@@ -437,6 +437,40 @@ describe("organization routes", () => {
         limitCleanupInterval: "12h",
       });
     });
+
+    test("persists default user limit across reads", async () => {
+      const response = await app.inject({
+        method: "PATCH",
+        url: "/api/organization/llm-settings",
+        payload: {
+          defaultUserLimit: {
+            limitValue: 250,
+            model: ["gpt-4o"],
+          },
+        },
+      });
+
+      expect(response.statusCode).toBe(200);
+      expect(response.json()).toMatchObject({
+        defaultUserLimit: {
+          limitValue: 250,
+          model: ["gpt-4o"],
+        },
+      });
+
+      const getResponse = await app.inject({
+        method: "GET",
+        url: "/api/organization",
+      });
+
+      expect(getResponse.statusCode).toBe(200);
+      expect(getResponse.json()).toMatchObject({
+        defaultUserLimit: {
+          limitValue: 250,
+          model: ["gpt-4o"],
+        },
+      });
+    });
   });
 
   describe("PATCH /api/organization/knowledge-settings", () => {

@@ -125,7 +125,8 @@ export const resourceDescriptions: Record<Resource, string> = {
   llmOauthClient: "OAuth clients authorized to call LLM proxies",
   llmModel: "LLM model catalog entries and chat capabilities",
   llmLimit: "LLM usage limits",
-  llmSettings: "LLM settings (compression, cleanup interval)",
+  llmSettings:
+    "LLM settings (compression, default cleanup interval, default user limit)",
   agentSettings:
     "Agent settings (default model, default agent, security engine, chat file uploads)",
   llmCost: "LLM usage and cost analytics",

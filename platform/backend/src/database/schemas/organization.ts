@@ -16,6 +16,7 @@ import {
 } from "drizzle-orm/pg-core";
 import type {
   ConnectionBaseUrl,
+  DefaultUserLimit,
   GlobalToolPolicy,
   OnboardingWizard,
   OrganizationChatLink,
@@ -34,6 +35,7 @@ const organizationsTable = pgTable("organization", {
   limitCleanupInterval: varchar("limit_cleanup_interval")
     .$type<OrganizationLimitCleanupInterval>()
     .default("1h"),
+  defaultUserLimit: jsonb("default_user_limit").$type<DefaultUserLimit>(),
   onboardingComplete: boolean("onboarding_complete").notNull().default(false),
   theme: text("theme")
     .$type<OrganizationTheme>()

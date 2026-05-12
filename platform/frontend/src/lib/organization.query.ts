@@ -378,7 +378,7 @@ export function useUpdateSecuritySettings(
 }
 
 /**
- * Update LLM settings (TOON compression, compression scope, limit cleanup interval)
+ * Update LLM settings (TOON compression, compression scope, default limit cleanup interval, default user limit)
  */
 export function useUpdateLlmSettings(
   onSuccessMessage: string,
@@ -387,10 +387,17 @@ export function useUpdateLlmSettings(
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: async (
-      data: archestraApiTypes.UpdateLlmSettingsData["body"],
+      data: archestraApiTypes.UpdateLlmSettingsData["body"] & {
+        defaultUserLimit?: {
+          limitValue: number;
+          model: null | string[];
+        } | null;
+      },
     ) => {
       const { data: updatedOrganization, error } =
-        await archestraApiSdk.updateLlmSettings({ body: data });
+        await archestraApiSdk.updateLlmSettings({
+          body: data as archestraApiTypes.UpdateLlmSettingsData["body"],
+        });
 
       if (error) {
         toast.error(onErrorMessage);

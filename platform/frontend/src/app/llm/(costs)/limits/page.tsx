@@ -67,7 +67,9 @@ import {
 import { useTeams } from "@/lib/teams/team.query";
 import { useAllVirtualApiKeys } from "@/lib/virtual-api-keys.query";
 
-type LimitData = archestraApiTypes.GetLimitsResponses["200"][number];
+type LimitData = archestraApiTypes.GetLimitsResponses["200"][number] & {
+  cleanupInterval?: LimitCleanupInterval;
+};
 type LimitEntityType = archestraApiTypes.CreateLimitData["body"]["entityType"];
 type UsageStatus = "safe" | "warning" | "danger";
 type LimitCleanupInterval = NonNullable<
@@ -84,6 +86,7 @@ type LimitFormState = {
   entityType: LimitFormEntityType;
   entityId: string;
   limitValue: string;
+  cleanupInterval: LimitCleanupInterval;
   models: string[];
   isAllModels: boolean;
 };
@@ -92,6 +95,7 @@ const DEFAULT_FORM_STATE: LimitFormState = {
   entityType: "organization",
   entityId: "",
   limitValue: "",
+  cleanupInterval: "1h",
   models: [],
   isAllModels: true,
 };
@@ -252,6 +256,8 @@ export default function LimitsPage() {
         entityType,
         entityId: limit.entityType === "organization" ? "" : limit.entityId,
         limitValue: String(limit.limitValue),
+        cleanupInterval:
+          (limit.cleanupInterval as LimitCleanupInterval | undefined) ?? "1h",
         models: isAllModels ? [] : models,
         isAllModels,
       });
@@ -514,6 +520,21 @@ export default function LimitsPage() {
         },
       },
       {
+        accessorKey: "cleanupInterval",
+        header: "Reset",
+        size: 140,
+        minSize: 120,
+        cell: ({ row }) => (
+          <span>
+            {
+              CLEANUP_INTERVAL_LABELS[
+                (row.original.cleanupInterval as LimitCleanupInterval) ?? "1h"
+              ]
+            }
+          </span>
+        ),
+      },
+      {
         id: "actions",
         header: "Actions",
         size: 100,
@@ -561,6 +582,7 @@ export default function LimitsPage() {
       limitType: "token_cost" as const,
       limitValue: Number(formState.limitValue),
       model: formState.isAllModels ? null : formState.models,
+      cleanupInterval: formState.cleanupInterval,
     };
 
     if (editingLimit) {
@@ -854,6 +876,31 @@ export default function LimitsPage() {
                 placeholder="1,000"
                 inputMode="numeric"
               />
+            </div>
+            <div className="space-y-2">
+              <Label>Cleanup interval</Label>
+              <Select
+                value={formState.cleanupInterval}
+                onValueChange={(value: LimitCleanupInterval) =>
+                  setFormState((current) => ({
+                    ...current,
+                    cleanupInterval: value,
+                  }))
+                }
+              >
+                <SelectTrigger>
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {Object.entries(CLEANUP_INTERVAL_LABELS).map(
+                    ([value, label]) => (
+                      <SelectItem key={value} value={value}>
+                        {label}
+                      </SelectItem>
+                    ),
+                  )}
+                </SelectContent>
+              </Select>
             </div>
           </DialogBody>
           <DialogStickyFooter className="mt-0">

@@ -2,7 +2,7 @@
 title: Costs & Limits
 category: LLM Proxy
 order: 4
-lastUpdated: 2026-05-01
+lastUpdated: 2026-05-12
 ---
 
 Archestra tracks LLM usage costs, enforces usage limits, and records savings from model optimization and tool-result compression. These controls work together: pricing defines cost, logs and statistics show what happened, limits stop or shape usage, and optimization reduces spend before a request reaches a model.
@@ -32,9 +32,13 @@ Use organization limits for a shared platform-wide budget. Use team limits when 
 
 Limits are evaluated from recorded model usage, so pricing configuration affects token-cost limits directly.
 
+Archestra can also apply an organization-wide default user limit from the LLM settings page. That default is automatically used for existing and newly added users until a more specific user-level limit is defined for them.
+
 ## Limit Cleanup
 
-Limit usage is periodically reset according to the configured cleanup interval. This is an operational setting, not a retention policy. It controls how often expired or completed limit windows are cleaned up so counters stay accurate and limit storage does not grow unnecessarily.
+Each limit carries its own cleanup interval. This is an operational setting, not a retention policy. It controls how often expired or completed limit windows are cleaned up so counters stay accurate and limit storage does not grow unnecessarily.
+
+The LLM settings page defines the default cleanup interval that is preselected when new limits are created, but individual limits can override it.
 
 Use shorter intervals if you rely on tighter reset windows and want counters refreshed more aggressively.
 

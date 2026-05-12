@@ -170,7 +170,7 @@ The following table lists all available permissions that can be assigned to cust
 | `llmProxy:delete` | Delete LLM proxies |
 | `llmProxy:team-admin` | Manage team assignments for LLM proxies |
 | `llmProxy:admin` | Full administrative control over all LLM proxies, bypassing team restrictions |
-| `llmSettings:read` | View LLM settings (compression, cleanup interval) |
+| `llmSettings:read` | View LLM settings (compression, default cleanup interval, default user limit) |
 | `llmSettings:update` | Modify LLM settings |
 | `llmVirtualKey:read` | View LLM virtual keys |
 | `llmVirtualKey:create` | Create LLM virtual keys |
